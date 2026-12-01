@@ -33,16 +33,6 @@ public class PedidoController {
         return repository.findAll();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Pedido> atualizar(@PathVariable Long id, @RequestBody Pedido dados) {
-        return repository.findById(id).map(p -> {
-            p.setClienteId(dados.getClienteId());
-            p.setProdutoId(dados.getProdutoId());
-            p.setQuantidade(dados.getQuantidade());
-            return ResponseEntity.ok(repository.save(p));
-        }).orElse(ResponseEntity.notFound().build());
-    }
-
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
         if (!repository.existsById(id)) return ResponseEntity.notFound().build();

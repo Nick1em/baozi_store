@@ -33,15 +33,6 @@ public class ClienteController {
         return repository.findAll();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Cliente> atualizar(@PathVariable Long id, @RequestBody Cliente dados) {
-        return repository.findById(id).map(c -> {
-            c.setNome(dados.getNome());
-            c.setClienteDesde(dados.getClienteDesde());
-            return ResponseEntity.ok(repository.save(c));
-        }).orElse(ResponseEntity.notFound().build());
-    }
-
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
         if (!repository.existsById(id)) return ResponseEntity.notFound().build();
